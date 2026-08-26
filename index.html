@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6c63ff"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Athmik Fee Tracker • 2026–27</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7ff;color:#20243a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}.app{max-width:760px;margin:auto;padding:14px 14px 90px}
+.header{background:linear-gradient(135deg,#6c63ff,#8b7cff);color:#fff;border-radius:24px;padding:20px;box-shadow:0 8px 25px #3139691a}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.title{margin:0;font-size:25px}.sub{font-size:13px;opacity:.9;margin-top:4px}.avatar{width:54px;height:54px;background:#fff;color:#6c63ff;border-radius:17px;display:grid;place-items:center;font-size:29px}
+.monthbar{display:flex;gap:7px;margin-top:16px}.monthbar button{width:42px;border:0;border-radius:12px;background:#ffffff2e;color:#fff;font-size:24px}.monthbar button:disabled{opacity:.3}.monthbar select{flex:1;min-width:0;border:0;border-radius:12px;padding:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat{background:#fff;border-radius:17px;padding:13px 6px;text-align:center;box-shadow:0 8px 25px #3139691a}.stat b{font-size:17px}.stat small{display:block;color:#747a92;font-size:11px;margin-top:4px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:19px 2px 9px}.section h2{font-size:17px;margin:0}.section span{font-size:11px;color:#747a92}
+.table{background:#fff;border-radius:19px;overflow:hidden;box-shadow:0 8px 25px #3139691a}.thead,.tr{display:grid;grid-template-columns:1.25fr .85fr .85fr .85fr;gap:5px;align-items:center}.thead{background:#eef0ff;color:#5550b8;font-size:11px;font-weight:800;padding:11px 10px}.tr{padding:12px 10px;border-bottom:1px solid #e8eaf2;font-size:11px}.tr:last-child{border-bottom:0}.fee{font-weight:800}.due{font-weight:700}.paid{color:#21a96b;font-weight:800}.pending{color:#e84d4d;font-weight:800}.zero{color:#8a8e9d;font-weight:700}
+.card{background:#fff;border-radius:19px;box-shadow:0 8px 25px #3139691a;padding:14px;margin-top:12px}.card h3{margin:0 0 10px;font-size:15px}.line{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid #eef0f5}.line:last-child{border:0}.line b{font-size:13px}
+.actions{display:flex;gap:8px;margin-top:10px}.actions button{flex:1;padding:10px;border:0;border-radius:11px;background:#f0f1ff;color:#5a52d4;font-weight:800;font-size:11px}.actions .pay{background:#6c63ff;color:#fff}
+.history{background:#fff;border-radius:19px;box-shadow:0 8px 25px #3139691a;overflow:hidden}.hrow{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #eef0f5;font-size:11px}.hrow:last-child{border:0}.hrow b{display:block}.hrow span{display:block;color:#747a92;font-size:10px;margin-top:3px}.hamt{color:#21a96b;font-weight:800;text-align:right}.del{display:block;margin:3px 0 0 auto;border:0;background:none;color:#e84d4d;font-size:10px}.empty{text-align:center;padding:24px;color:#747a92;font-size:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffffff4;border-top:1px solid #e7e9f2;padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:20}.bottom button{width:100%;max-width:730px;display:block;margin:auto;padding:13px;border:0;border-radius:14px;background:#6c63ff;color:#fff;font-weight:800}
+.modal{position:fixed;inset:0;background:#14182d7a;display:none;align-items:flex-end;z-index:30}.modal.show{display:flex}.sheet{width:100%;max-width:720px;margin:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}.sheet h3{margin:0 0 14px}.field{margin:10px 0}.field label{display:block;font-size:11px;font-weight:800;color:#747a92;margin-bottom:5px}.field input,.field select{width:100%;padding:11px;border:1px solid #dfe2ec;border-radius:11px;background:#fff}.form{display:flex;gap:8px;margin-top:15px}.form button{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800}.cancel{background:#edf0f6}.save{background:#6c63ff;color:#fff}
+@media(min-width:600px){.app{padding-top:25px}.modal{align-items:center}.sheet{border-radius:24px;max-width:520px}}
+</style></head><body>
+<div class="app">
+<header class="header"><div class="top"><div><h1 class="title">Athmik's Fee Tracker</h1><div class="sub">Academic Year 2026–27 • June 2026 – March 2027</div></div><div class="avatar">👦</div></div>
+<div class="monthbar"><button id="prev">‹</button><select id="month"></select><button id="next">›</button></div></header>
+<div class="stats"><div class="stat"><b id="tot">₹0</b><small>Month Due</small></div><div class="stat"><b id="pd">₹0</b><small>Amount Paid</small></div><div class="stat"><b id="pn">₹0</b><small>Pending</small></div></div>
+
+<div class="section"><h2>📋 Monthly Fee Details</h2><span id="label"></span></div>
+<div class="table"><div class="thead"><div>FEE</div><div>MONTH</div><div>PAID</div><div>PENDING</div></div><div id="rows"></div></div>
+
+<div class="card"><h3>🎓 School Fee — Annual ₹20,600</h3>
+<div class="line"><span>Instalment 1 • June</span><b id="q1">₹6,866.67</b></div>
+<div class="line"><span>Instalment 2 • September</span><b id="q2">₹6,866.67</b></div>
+<div class="line"><span>Instalment 3 • December</span><b id="q3">₹6,866.66</b></div>
+<div class="line"><span>Total paid this year</span><b id="schoolPaid">₹0</b></div>
+<div class="line"><span>School balance</span><b class="pending" id="schoolPending">₹20,600</b></div>
+<div class="actions"><button onclick="openPayment('school')">＋ School Payment</button></div></div>
+
+<div class="section"><h2>🧾 Payment History</h2><span id="histLabel"></span></div><div class="history" id="history"></div>
+</div>
+<div class="bottom"><button id="add">＋ Add Payment</button></div>
+
+<div class="modal" id="modal"><div class="sheet"><h3>Add Payment</h3>
+<div class="field"><label>Fee Type</label><select id="type"></select></div>
+<div class="field"><label>Amount Paid (₹)</label><input id="amount" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
+<div class="field"><label>Payment Date</label><input id="date" type="date"></div>
+<div class="field"><label>Payment Method</label><select id="method"><option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Card</option><option>Other</option></select></div>
+<div class="field"><label>Note</label><input id="note" placeholder="Optional"></div>
+<div class="form"><button class="cancel" id="cancel">Cancel</button><button class="save" id="save">Save Payment</button></div>
+</div></div>
+
+<script>
+const FEES=[['school','🏫 School Fees'],['transport','🚌 Transportation'],['music','🎵 Music Class'],['dance','💃 Dance Class'],['karate','🥋 Karate Class']];
+const AY=[[2026,5],[2026,6],[2026,7],[2026,8],[2026,9],[2026,10],[2026,11],[2027,0],[2027,1],[2027,2]];
+const SCHOOL={6:6866.67,9:6866.67,11:6866.66}; // month index within AY
+const KEY='athmik_fee_tracker_2026_27_v3';let db=JSON.parse(localStorage.getItem(KEY)||'{}')||{};let idx=2;
+const $=id=>document.getElementById(id),money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+function key(i){return AY[i][0]+'-'+String(AY[i][1]+1).padStart(2,'0')}
+function m(i){let k=key(i);if(!db[k])db[k]={payments:[]};if(!Array.isArray(db[k].payments))db[k].payments=[];return db[k]}
+function name(i){return new Date(AY[i][0],AY[i][1],1).toLocaleString('en-IN',{month:'short'})+' '+AY[i][0]}
+function due(i,id){if(id==='school')return SCHOOL[AY[i][1]]||0; if(id==='transport')return 1700;if(id==='music'||id==='dance'||id==='karate')return 500;return 0}
+function paid(i,id){return m(i).payments.filter(p=>p.fee===id).reduce((s,p)=>s+Number(p.amount),0)}
+function render(){
+ $('month').innerHTML=AY.map((_,i)=>`<option value="${i}" ${i===idx?'selected':''}>${name(i)}</option>`).join('');$('prev').disabled=idx===0;$('next').disabled=idx===9;
+ $('label').textContent=name(idx);$('histLabel').textContent=name(idx);
+ let t=0,p=0,rows='';
+ FEES.forEach(f=>{let d=due(idx,f[0]),x=paid(idx,f[0]),b=Math.max(0,d-x);t+=d;p+=x;rows+=`<div class="tr"><div class="fee">${f[1]}</div><div class="due">${money(d)}</div><div class="${x?'paid':'zero'}">${money(x)}</div><div class="${b?'pending':'zero'}">${money(b)}</div></div>`});
+ $('rows').innerHTML=rows;$('tot').textContent=money(t);$('pd').textContent=money(p);$('pn').textContent=money(Math.max(0,t-p));
+ let sp=AY.reduce((s,_,i)=>s+paid(i,'school'),0);$('schoolPaid').textContent=money(Math.min(sp,20600));$('schoolPending').textContent=money(Math.max(0,20600-sp));
+ let ps=m(idx).payments.slice().sort((a,b)=>b.date.localeCompare(a.date));$('history').innerHTML=ps.length?ps.map(x=>{let f=FEES.find(z=>z[0]===x.fee);return `<div class="hrow"><div><b>${f?f[1]:x.fee}</b><span>${x.date.split('-').reverse().join('-')} • ${x.method}${x.note?' • '+x.note:''}</span></div><div class="hamt">+${money(x.amount)}<button class="del" onclick="deletePay('${x.id}')">Delete</button></div></div>`}).join(''):'<div class="empty">No payments recorded for this month.</div>';
+ localStorage.setItem(KEY,JSON.stringify(db));
+}
+function openPayment(id){$('type').innerHTML=FEES.map(f=>`<option value="${f[0]}" ${f[0]===id?'selected':''}>${f[1]}</option>`).join('');$('amount').value='';$('date').value=new Date().toISOString().slice(0,10);$('method').value='UPI';$('note').value='';$('modal').classList.add('show')}
+function close(){ $('modal').classList.remove('show') }
+function deletePay(id){if(confirm('Delete this payment?')){m(idx).payments=m(idx).payments.filter(p=>p.id!==id);render()}}
+$('prev').onclick=()=>{if(idx>0){idx--;render()}};$('next').onclick=()=>{if(idx<9){idx++;render()}};$('month').onchange=e=>{idx=+e.target.value;render()};$('add').onclick=()=>openPayment('school');$('cancel').onclick=close;$('modal').onclick=e=>{if(e.target.id==='modal')close()};
+$('save').onclick=()=>{let a=Number($('amount').value),d=$('date').value;if(!isFinite(a)||a<=0)return alert('Enter a valid payment amount.');if(!d)return alert('Select a payment date.');m(idx).payments.push({id:String(Date.now()),fee:$('type').value,amount:a,date:d,method:$('method').value,note:$('note').value.trim()});close();render()};
+render();
+</script></body></html>
